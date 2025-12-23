@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>合约调用</title>
+  </head>
+  <body>
+    <script>
+      //每一个钱包获取provider
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      //获取签名
+      const signer = await provider.getSigner();
+      //  abi.json 描述了这个合约的全部的函数、方法、事件...
+      // 必须去使用的一个模块
+        $.getJSON('./InfoContract.json', async function (data) {
+              const contractAddress = data.networks['5777'].address; // 合约地址
+              const contract = new ethers.Contract(contractAddress,data.abi,signer);
+              await contract.setInfo('laoyuan', parseInt(Math.random() * 20));
+        })
+    </script>
+  </body>
+</html>
